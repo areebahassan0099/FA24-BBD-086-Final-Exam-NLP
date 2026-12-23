@@ -30,13 +30,13 @@ def preprocess(text):
     return " ".join(lemmatizer.lemmatize(w, POS_MAP.get(t[0], wordnet.NOUN))
                     for w, t in nltk.pos_tag(tokens))
 
-SAMPLES = {
-    "💼 Business": "Central bank raises interest rates as inflation hits company profits",
-    "🎬 Entertainment": "Actress wins best performance at the film awards ceremony",
-    "🏛️ Politics": "Prime minister faces questions from the opposition in parliament",
-    "⚽ Sport": "Striker scores twice to send his team into the cup final",
-    "💻 Tech": "New smartphone software protects users from computer viruses",
-}
+SAMPLES = [
+    "Oil prices climb as investors worry about global supply",
+    "Champions crash out of the tournament after penalty shootout",
+    "Lawmakers clash over new tax bill ahead of election",
+    "Hackers target millions of email accounts with new virus",
+    "Singer's debut album tops the charts for a third week",
+]
 ICONS = {"business": "💼", "entertainment": "🎬", "politics": "🏛️", "sport": "⚽", "tech": "💻"}
 
 st.markdown("""
@@ -56,10 +56,9 @@ st.markdown("""
 def use_sample(headline):
     st.session_state["news"] = headline
 
-st.caption("Try a sample headline")
-cols = st.columns(3)
-for i, (label, headline) in enumerate(SAMPLES.items()):
-    cols[i % 3].button(label, on_click=use_sample, args=(headline,), use_container_width=True)
+st.caption("Or try one of these headlines")
+for headline in SAMPLES:
+    st.button(headline, on_click=use_sample, args=(headline,), use_container_width=True)
 
 text = st.text_area("Your headline or article", key="news", height=180)
 
@@ -82,4 +81,3 @@ if st.button("Classify", type="primary", use_container_width=True):
                          hide_index=True, use_container_width=True)
         else:
             st.write("No entities found.")
-            
